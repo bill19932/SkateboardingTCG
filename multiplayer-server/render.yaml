@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: skate-multiplayer-ws
+    env: node
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: "cd code/multiplayer-server && npm ci"
+    startCommand: "node supabase-ws-server.js"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: PORT
+        value: "3001"
+        sync: false
+    autoDeploy: true

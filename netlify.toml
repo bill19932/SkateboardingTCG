@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build:client"
+  publish = "dist/spa"
+
+[context.production.environment]
+  VITE_SUPABASE_URL = "${VITE_SUPABASE_URL}"
+  VITE_SUPABASE_ANON_KEY = "${VITE_SUPABASE_ANON_KEY}"
+  VITE_MULTIPLAYER_URL = "${VITE_MULTIPLAYER_URL}"

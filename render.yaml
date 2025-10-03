@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: skatecards-server
+    env: docker
+    plan: starter
+    regions:
+      - oregon
+    dockerfilePath: ./Dockerfile
+    buildCommand: ''
+    startCommand: ''
+    envVars:
+      - key: NEON_DATABASE_URL
+        scope: RUN_AND_BUILD
+      - key: PORT
+        value: '3000'
+        scope: RUN_AND_BUILD
+    routes:
+      - type: web
+        region: oregon
